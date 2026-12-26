@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 40" width="52" height="40">
+  <title>NT</title>
+  <g transform="translate(5 0) skewX(-9)">
+    <path fill="#142a53" d="M1 36V4h8l16 21.33V36h-1L9 17v19Z"/>
+    <path fill="#185ce6" d="M14 4h30v7H32v25h-8V11h-4.75Z"/>
+  </g>
+  <circle cx="40" cy="32" r="4" fill="#185ce6"/>
+</svg>
