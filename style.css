@@ -16,7 +16,7 @@ body,h1,h2,h3,p,dl,dd,ul { margin: 0; }
 body { background: #fff; -webkit-font-smoothing: antialiased; }
 h1,h2,h3 { line-height: 1.2; text-wrap: balance; }
 h1 {
-  font-size: clamp(42px,4.6vw,68px);
+  font-size: clamp(34px,4.85vw,66px);
   font-weight: 720;
   letter-spacing: -.047em;
   word-spacing: .025em;
@@ -129,18 +129,52 @@ nav a[aria-current]::after {
   position: absolute;
   z-index: -1;
   right: 0;
-  top: 0;
-  bottom: 0;
+  top: 59%;
+  transform: translateY(-50%);
   width: min(57%,970px);
+  height: min(72%,38vw);
+  opacity: .6;
   pointer-events: none;
   mask-image: linear-gradient(90deg,transparent,#000 22%);
+}
+@media(min-width:1700px){
+  .art {
+    right: calc(50% - 850px);
+    mask-image: linear-gradient(90deg,transparent,#000 22%,#000 86%,transparent);
+  }
 }
 .art canvas {
   display: block;
   width: 100%;
   height: 100%;
 }
-.intro { padding-block: clamp(69px,6vw,94px) clamp(66px,5.7vw,90px); }
+.intro {
+  position: relative;
+  padding-block: clamp(69px,6vw,94px) clamp(66px,5.7vw,90px);
+}
+.portrait {
+  position: absolute;
+  top: 50%;
+  right: 4%;
+  transform: translateY(-50%);
+  width: 32%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  border: clamp(4px,.5vw,7px) solid #fff;
+  outline: 1px solid #185ce62e;
+  outline-offset: clamp(7px,.9vw,13px);
+  background: var(--tint);
+  box-shadow: 0 12px 36px #134c9f1f;
+}
+/* Frame the face on the right of avt1.jpg, keeping the stage lettering outside. */
+.portrait img {
+  display: block;
+  width: 100%;
+  height: 115%;
+  object-fit: cover;
+  object-position: right top;
+}
 .eyebrow {
   display: flex;
   align-items: center;
@@ -158,7 +192,7 @@ nav a[aria-current]::after {
   height: 2px;
   background: currentColor;
 }
-.intro h1 { margin: 16px 0 19px; }
+.intro h1 { max-width: 61%; margin: 16px 0 19px; }
 .period { color: var(--blue); }
 .lead {
   font-size: clamp(17px,1.38vw,20px);
@@ -435,7 +469,9 @@ button.copy:hover { background: #e0eafd; }
   }
   nav a[aria-current]::after { display: none; }
   .section { padding-block: 52px; }
-  .art { width: 51%; mask-image: linear-gradient(90deg,transparent,#000 35%); }
+  .intro { padding-block: 50px; }
+  .portrait { right: 2%; width: 35%; }
+  .art { width: 51%; mask-image: linear-gradient(90deg,transparent,#000 26%); }
   .lead { max-width: 55%; }
   .split,.timeline { grid-template-columns: 1fr; }
   .timeline { row-gap: 26px; }
@@ -452,15 +488,31 @@ button.copy:hover { background: #e0eafd; }
   :root { --header: 64px; }
   .brand img { width: 45px; }
   .wrap { width: 89.5%; }
-  .intro { padding-block: 54px clamp(179px,43vw,276px); }
+  .hero {
+    --portrait-size: clamp(138px,40vw,192px);
+    background: linear-gradient(#f5f9ff,#fff 45%);
+  }
+  .intro { padding-block: 32px 38px; text-align: center; }
+  .portrait {
+    position: static;
+    transform: none;
+    width: var(--portrait-size);
+    margin: 0 auto 28px;
+    box-shadow: 0 8px 24px #134c9f1a;
+  }
+  .eyebrow,.actions,.meta { justify-content: center; }
   .eyebrow { font-size: 11px; gap: 9px; }
+  .eyebrow::after { content: ""; width: 32px; height: 2px; background: currentColor; }
   .intro h1 {
+    max-width: none;
     font-size: clamp(26px,8.45vw,49px);
     margin: 15px 0;
     line-height: 1.26;
   }
   .lead {
     max-width: 555px;
+    margin-inline: auto;
+    text-wrap: balance;
     font-size: 16px;
     line-height: 1.65;
   }
@@ -481,13 +533,13 @@ button.copy:hover { background: #e0eafd; }
     padding-left: 13px;
   }
   .art {
-    width: 110%;
-    height: clamp(200px,49vw,308px);
-    top: auto;
-    bottom: -25px;
-    mask-image: linear-gradient(0deg,#000 70%,transparent);
+    top: 46px;
+    transform: none;
+    width: 100%;
+    height: var(--portrait-size);
+    opacity: .55;
+    mask-image: none;
   }
-  .hero { background: linear-gradient(#fff 35%,#f5f9ff); }
   .section { padding-block: 43px; }
   h2 { font-size: clamp(24px,6.4vw,30px); }
   .split { gap: 30px; }
@@ -507,7 +559,7 @@ button.copy:hover { background: #e0eafd; }
 }
 @media(max-width:380px){
   .btn { padding-inline: 12px; font-size: 13px; }
-  .location { max-width: 160px; }
+  .location { text-align: left; }
   .nav-inner { gap: 10px; }
   .meta,.socials { gap: 12px; }
   .foot-inner { flex-wrap: wrap; }
